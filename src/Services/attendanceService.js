@@ -1,0 +1,15 @@
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "https://backend-anz2.onrender.com",
+});
+
+export const getAttendance = () => API.get("/attendance");
+
+export const addAttendance = (data) => API.post("/attendance", data);
+
+export const updateAttendance = (id, data) =>
+  API.put(`/attendance/${id}`, data);
+
+export const deleteAttendance = (id) =>
+  API.delete(`/attendance/${id}`);
